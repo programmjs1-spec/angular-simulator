@@ -1,0 +1,80 @@
+<div class="users-page">
+  <h1 class="page-title">Список Пользователей</h1>
+
+  <div class="content-container">
+    @if (users$ | async; as users) {
+      <div class="users-grid">
+        @for (user of users; track user.id) {
+          <div class="user-card">
+            
+            <div class="card-header">
+              <h2 class="user-name">{{ user.name }}</h2>
+              <span class="user-username">@{{ user.username }}</span>
+            </div>
+
+            <div class="card-section">
+              <h3 class="section-title">КОНТАКТЫ</h3>
+              <div class="info-row">
+                <span class="label">Эл. почта:</span>
+                <a [href]="'mailto:' + user.email" class="value link">{{ user.email }}</a>
+              </div>
+              <div class="info-row">
+                <span class="label">Телефон:</span>
+                <span class="value">{{ user.phone }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Веб-сайт:</span>
+                <a [href]="'http://' + user.website" target="_blank" class="value link">{{ user.website }}</a>
+              </div>
+            </div>
+
+            <div class="card-section">
+              <h3 class="section-title">АДРЕС ПРОЖИВАНИЯ</h3>
+              <div class="info-row">
+                <span class="label">Город:</span>
+                <span class="value">{{ user.address.city }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Улица:</span>
+                <span class="value">{{ user.address.street }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Офис:</span>
+                <span class="value">{{ user.address.suite }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Индекс:</span>
+                <span class="value">{{ user.address.zipcode }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Координаты:</span>
+                <span class="value">{{ user.address.geo.lat }} &nbsp; {{ user.address.geo.lng }}</span>
+              </div>
+            </div>
+
+            <div class="card-section">
+              <h3 class="section-title">МЕСТО РАБОТЫ</h3>
+              <div class="info-row">
+                <span class="label">Компания:</span>
+                <span class="value">{{ user.company.name }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Миссия:</span>
+                <span class="value">«{{ user.company.catchPhrase }}»</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Специализация:</span>
+                <span class="value">{{ user.company.bs }}</span>
+              </div>
+            </div>
+
+          </div>
+        } @empty {
+          <div class="empty-state">
+            Нет пользователей для отображения
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

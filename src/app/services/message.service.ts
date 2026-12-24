@@ -1,5 +1,6 @@
 
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 
 // Типы сообщений
 export enum MessageType {
@@ -21,13 +22,11 @@ export interface Message {
 })
 export class MessageService {
 
-  private _messages: Message[] = [];
+  private _messagesSubject = new BehaviorSubject<Message[]>([]);
 
-  public get messages(): Message[] {
-    return this._messages;
-  }
+  public messages$ = this._messagesSubject.asObservable();
 
-  // Приватный метод добавления сообщения
+  // Добавление сообщения
   private addMessage(text: string, type: MessageType): void {
 
     const newMessage: Message = {
@@ -36,7 +35,10 @@ export class MessageService {
       type
     };
 
-    this._messages = [newMessage, ...this._messages];
+    this._messagesSubject.next([
+      newMessage,
+      ...this._messagesSubject.value
+    ]);
 
     // Автоматическое удаление через 5 секунд
     setTimeout(() => {
@@ -44,30 +46,28 @@ export class MessageService {
     }, 5000);
   }
 
-  // Успешное сообщение
   public showSuccess(text: string): void {
     this.addMessage(text, MessageType.SUCCESS);
   }
 
-  // Сообщение с информацией
   public showInfo(text: string): void {
     this.addMessage(text, MessageType.INFO);
   }
 
-  // Предупреждение
   public showWarn(text: string): void {
     this.addMessage(text, MessageType.WARN);
   }
 
-  // Сообщение об ошибке
   public showError(text: string): void {
     this.addMessage(text, MessageType.ERROR);
   }
 
   // Закрытие сообщения
   public closeMessage(id: string): void {
-    this._messages = this._messages.filter(
-      msg => msg.id !== id
+    this._messagesSubject.next(
+      this._messagesSubject.value.filter(
+        msg => msg.id !== id
+      )
     );
   }
 }
