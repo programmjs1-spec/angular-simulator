@@ -1,0 +1,26 @@
+
+<div class="users-filter">
+  <h3>Фильтрация пользователей</h3>
+
+  <form [formGroup]="filterForm">
+
+    <div class="filter-group">
+      <label for="filter-name">По имени</label>
+      <input
+        id="filter-name"
+        type="text"
+        formControlName="name"
+        placeholder="Введите имя пользователя"
+      >
+    </div>
+
+    <button
+      id="clear-user-filters"
+      type="button"
+      (click)="clearFilters()"
+    >
+      Сбросить фильтр
+    </button>
+
+  </form>
+</div>
