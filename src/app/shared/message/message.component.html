@@ -1,5 +1,6 @@
+
 <div class="messages-container">
-  @for (item of messageService.messages; track item.id) {
+  @for (item of (messageService.messages$ | async); track item.id) {
     <div class="message-card" [ngClass]="item.type.toLowerCase()">
 
       <div class="message-icon">

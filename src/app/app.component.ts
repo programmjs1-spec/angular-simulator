@@ -1,6 +1,6 @@
 import './training';
 
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Color } from '../enums/Color';
 import { Collection } from '../collection';
@@ -9,6 +9,7 @@ import { HeaderComponent } from './shared/header/header.component';
 import { RouterOutlet } from '@angular/router';
 import { FooterComponent } from './shared/footer/footer.component';
 import { MessageComponent } from './shared/message/message.component';
+import { LoaderComponent } from './loader/loader.component';
 
 @Component({
   selector: 'app-root',
@@ -18,16 +19,13 @@ import { MessageComponent } from './shared/message/message.component';
     HeaderComponent,
     RouterOutlet,
     FooterComponent,
-    MessageComponent
+    MessageComponent,
+    LoaderComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
-export class AppComponent implements OnInit, OnDestroy {
-
-  // Искусственная загрузка страницы
-  isLoading = true;
-  private loadingTimeout?: ReturnType<typeof setTimeout>;
+export class AppComponent {
 
   constructor(private storageService: StorageService) {
     console.log(this.isPrimaryColor(Color.Red));
@@ -40,19 +38,6 @@ export class AppComponent implements OnInit, OnDestroy {
 
     const names = new Collection<string>(['Иван', 'Петр', 'Анна']);
     console.log(names.getAll());
-  }
-
-  ngOnInit(): void {
-    // Искусственная загрузка на 1 секунду
-    this.loadingTimeout = setTimeout(() => {
-      this.isLoading = false;
-    }, 1000);
-  }
-
-  ngOnDestroy(): void {
-    if (this.loadingTimeout !== undefined) {
-      clearTimeout(this.loadingTimeout);
-    }
   }
 
   // Проверка основного цвета
