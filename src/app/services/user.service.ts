@@ -1,4 +1,3 @@
-
 import { Injectable, inject } from '@angular/core';
 import {
   BehaviorSubject,
@@ -12,6 +11,7 @@ import {
 import { UserApiService } from './user-api.service';
 import { LoaderService } from './loader.service';
 import { MessageService } from './message.service';
+import { LocalStorageService } from './local-storage.service';
 import { User } from '../models/user.model';
 
 @Injectable({
@@ -22,11 +22,13 @@ export class UserService {
   private userApi = inject(UserApiService);
   private loaderService = inject(LoaderService);
   private messageService = inject(MessageService);
+  private localStorageService = inject(LocalStorageService);
 
   private usersSubject = new BehaviorSubject<User[]>([]);
 
   setUsers(users: User[]): void {
     this.usersSubject.next(users);
+    this.localStorageService.saveUsers(users);
   }
 
   getUsers(): Observable<User[]> {
@@ -35,11 +37,22 @@ export class UserService {
 
   loadUsers(): Observable<User[]> {
 
+    // Сначала проверяем LocalStorage
+    const savedUsers = this.localStorageService.getUsers();
+
+    if (savedUsers !== null) {
+      this.usersSubject.next(savedUsers);
+      return of(savedUsers);
+    }
+
+    // Если данных нет — загружаем с сервера
     this.loaderService.showLoader();
 
     return this.userApi.getUsers().pipe(
 
-      tap((users) => this.setUsers(users)),
+      tap((users) => {
+        this.setUsers(users);
+      }),
 
       catchError((error) => {
         this.messageService.showError(
@@ -56,4 +69,18 @@ export class UserService {
       })
     );
   }
+
+  deleteUser(id: number): void {
+    const currentUsers = this.usersSubject.value;
+
+    const updatedUsers = currentUsers.filter(
+      user => user.id !== id
+    );
+
+    this.setUsers(updatedUsers);
+  }
+
+  getCurrentUsers(): User[] {
+  return this.usersSubject.value;
+}
 }

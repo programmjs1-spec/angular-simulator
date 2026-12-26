@@ -1,0 +1,67 @@
+
+.users-filter {
+  max-width: 700px;
+  margin: 0 auto 30px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+
+  h3 {
+    margin: 0 0 20px;
+    color: #1f2937;
+    font-size: 20px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    label {
+      color: #374151;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      outline: none;
+      font-size: 14px;
+
+      &:focus {
+        border-color: #d97706;
+      }
+    }
+  }
+
+  button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #6b7280;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: #4b5563;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .users-filter {
+    padding: 18px;
+  }
+}

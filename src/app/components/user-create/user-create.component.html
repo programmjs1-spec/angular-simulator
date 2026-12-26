@@ -1,0 +1,265 @@
+
+<div class="create-user-form">
+  <h2>Добавить пользователя</h2>
+
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+    <h3>Основная информация</h3>
+
+    <div class="form-group">
+      <label for="user-name">Имя *</label>
+      <input
+        id="user-name"
+        type="text"
+        formControlName="name"
+        placeholder="Введите имя"
+      >
+
+      @if (userForm.controls.name.touched && userForm.controls.name.errors) {
+        @if (userForm.controls.name.errors['required']) {
+          <small>Имя обязательно</small>
+        }
+        @if (userForm.controls.name.errors['minlength']) {
+          <small>Минимальная длина — 2 символа</small>
+        }
+        @if (userForm.controls.name.errors['maxlength']) {
+          <small>Максимальная длина — 100 символов</small>
+        }
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="user-username">Имя пользователя *</label>
+      <input
+        id="user-username"
+        type="text"
+        formControlName="username"
+        placeholder="Введите username"
+      >
+
+      @if (userForm.controls.username.touched && userForm.controls.username.errors) {
+        @if (userForm.controls.username.errors['required']) {
+          <small>Username обязателен</small>
+        }
+        @if (userForm.controls.username.errors['minlength']) {
+          <small>Минимальная длина — 3 символа</small>
+        }
+        @if (userForm.controls.username.errors['maxlength']) {
+          <small>Максимальная длина — 30 символов</small>
+        }
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="user-email">Электронная почта *</label>
+      <input
+        id="user-email"
+        type="email"
+        formControlName="email"
+        placeholder="example@mail.com"
+      >
+
+      @if (userForm.controls.email.touched && userForm.controls.email.errors) {
+        @if (userForm.controls.email.errors['required']) {
+          <small>Email обязателен</small>
+        }
+        @if (userForm.controls.email.errors['email']) {
+          <small>Введите корректный email</small>
+        }
+        @if (userForm.controls.email.errors['maxlength']) {
+          <small>Максимальная длина — 100 символов</small>
+        }
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="user-phone">Телефон *</label>
+      <input
+        id="user-phone"
+        type="text"
+        formControlName="phone"
+        placeholder="Введите телефон"
+      >
+
+      @if (userForm.controls.phone.touched && userForm.controls.phone.errors) {
+        @if (userForm.controls.phone.errors['required']) {
+          <small>Телефон обязателен</small>
+        }
+        @if (userForm.controls.phone.errors['minlength']) {
+          <small>Минимальная длина — 10 символов</small>
+        }
+        @if (userForm.controls.phone.errors['maxlength']) {
+          <small>Максимальная длина — 25 символов</small>
+        }
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="user-website">Веб-сайт</label>
+      <input
+        id="user-website"
+        type="text"
+        formControlName="website"
+        placeholder="Введите сайт"
+      >
+
+      @if (userForm.controls.website.touched && userForm.controls.website.errors?.['maxlength']) {
+        <small>Максимальная длина — 100 символов</small>
+      }
+    </div>
+
+    <h3>Адрес проживания</h3>
+
+    <div class="form-group">
+      <label for="user-street">Улица *</label>
+      <input
+        id="user-street"
+        type="text"
+        formControlName="street"
+      >
+
+      @if (userForm.controls.street.touched && userForm.controls.street.errors) {
+        @if (userForm.controls.street.errors['required']) {
+          <small>Улица обязательна</small>
+        }
+        @if (userForm.controls.street.errors['maxlength']) {
+          <small>Максимальная длина — 100 символов</small>
+        }
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="user-suite">Офис</label>
+      <input
+        id="user-suite"
+        type="text"
+        formControlName="suite"
+      >
+
+      @if (userForm.controls.suite.touched && userForm.controls.suite.errors?.['maxlength']) {
+        <small>Максимальная длина — 50 символов</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="user-city">Город *</label>
+      <input
+        id="user-city"
+        type="text"
+        formControlName="city"
+      >
+
+      @if (userForm.controls.city.touched && userForm.controls.city.errors) {
+        @if (userForm.controls.city.errors['required']) {
+          <small>Город обязателен</small>
+        }
+        @if (userForm.controls.city.errors['maxlength']) {
+          <small>Максимальная длина — 50 символов</small>
+        }
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="user-zipcode">Почтовый индекс *</label>
+      <input
+        id="user-zipcode"
+        type="text"
+        formControlName="zipcode"
+      >
+
+      @if (userForm.controls.zipcode.touched && userForm.controls.zipcode.errors) {
+        @if (userForm.controls.zipcode.errors['required']) {
+          <small>Почтовый индекс обязателен</small>
+        }
+        @if (userForm.controls.zipcode.errors['minlength']) {
+          <small>Минимальная длина — 5 символов</small>
+        }
+        @if (userForm.controls.zipcode.errors['maxlength']) {
+          <small>Максимальная длина — 10 символов</small>
+        }
+      }
+    </div>
+
+    <h3>Географические координаты</h3>
+
+    <div class="form-group">
+      <label for="user-lat">Широта (Latitude) *</label>
+      <input
+        id="user-lat"
+        type="text"
+        formControlName="lat"
+      >
+
+      @if (userForm.controls.lat.touched && userForm.controls.lat.errors?.['required']) {
+        <small>Широта обязательна</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="user-lng">Долгота (Longitude) *</label>
+      <input
+        id="user-lng"
+        type="text"
+        formControlName="lng"
+      >
+
+      @if (userForm.controls.lng.touched && userForm.controls.lng.errors?.['required']) {
+        <small>Долгота обязательна</small>
+      }
+    </div>
+
+    <h3>Компания</h3>
+
+    <div class="form-group">
+      <label for="user-company-name">Название компании *</label>
+      <input
+        id="user-company-name"
+        type="text"
+        formControlName="companyName"
+      >
+
+      @if (userForm.controls.companyName.touched && userForm.controls.companyName.errors) {
+        @if (userForm.controls.companyName.errors['required']) {
+          <small>Название компании обязательно</small>
+        }
+        @if (userForm.controls.companyName.errors['maxlength']) {
+          <small>Максимальная длина — 50 символов</small>
+        }
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="user-catch-phrase">Миссия компании</label>
+      <input
+        id="user-catch-phrase"
+        type="text"
+        formControlName="catchPhrase"
+      >
+
+      @if (userForm.controls.catchPhrase.touched && userForm.controls.catchPhrase.errors?.['maxlength']) {
+        <small>Максимальная длина — 200 символов</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="user-bs">Специализация</label>
+      <input
+        id="user-bs"
+        type="text"
+        formControlName="bs"
+      >
+
+      @if (userForm.controls.bs.touched && userForm.controls.bs.errors?.['maxlength']) {
+        <small>Максимальная длина — 100 символов</small>
+      }
+    </div>
+
+    <button
+      id="create-user-button"
+      type="submit"
+    >
+      Добавить пользователя
+    </button>
+
+  </form>
+</div>
