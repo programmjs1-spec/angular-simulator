@@ -1,33 +1,43 @@
 
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+
+import {
+  faChevronDown,
+  faCalendarDays,
+  faPlay,
+  faPersonHiking,
+  faShieldHalved,
+  faCoins
+} from '@fortawesome/free-solid-svg-icons';
+
 import { MessageService } from '../../services/message.service';
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, FontAwesomeModule],
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
 })
 export class HomePageComponent {
+  faChevronDown = faChevronDown;
+  faCalendarDays = faCalendarDays;
+  faPlay = faPlay;
 
   constructor(private messageService: MessageService) {}
 
-  // Данные формы
   location = '';
   date = '';
   participants = '';
 
-  // Живой инпут
   liveInputValue = '';
 
-  // Проверка формы
   get isFormInvalid(): boolean {
     return !this.location || !this.date || !this.participants;
   }
 
-  // Поиск программы
   findProgram(): void {
     if (this.isFormInvalid) {
       this.messageService.showWarn('Пожалуйста, заполните все поля!');
@@ -43,29 +53,27 @@ export class HomePageComponent {
     this.messageService.showSuccess('Программа успешно найдена!');
   }
 
-  // Программы тура
   programs = [
     {
       title: 'Опытный гид',
       description:
         'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
-      image: '/images/icon/people.svg',
+      icon: faPersonHiking,
     },
     {
       title: 'Безопасный поход',
       description:
         'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
-      image: '/images/icon/safety.svg',
+      icon: faShieldHalved,
     },
     {
       title: 'Лояльные цены',
       description:
         'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
-      image: '/images/icon/valuation.svg',
+      icon: faCoins,
     },
   ];
 
-  // Популярные направления
   popularDestinations = [
     {
       id: 1,
@@ -93,7 +101,6 @@ export class HomePageComponent {
     },
   ];
 
-  // Статьи блога
   posts = [
     {
       id: 1,
@@ -125,7 +132,6 @@ export class HomePageComponent {
     }
   ];
 
-  // Фотогалерея
   galleryPhotos = [
     {
       id: 1,
@@ -165,7 +171,6 @@ export class HomePageComponent {
     },
   ];
 
-  // Методы уведомлений
   showSuccess(): void {
     this.messageService.showSuccess('Успешное выполнение операции!');
   }

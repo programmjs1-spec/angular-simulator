@@ -1,22 +1,34 @@
+
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import {
+  faTelegram,
+  faVk,
+  faPinterest,
+  faSkype
+} from '@fortawesome/free-brands-svg-icons';
+
 import { MessageService } from '../../services/message.service';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, FontAwesomeModule],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
 })
 export class FooterComponent {
 
-  // Email для подписки
   subscribeEmail = '';
+
+  faTelegram = faTelegram;
+  faVk = faVk;
+  faPinterest = faPinterest;
+  faSkype = faSkype;
 
   constructor(private messageService: MessageService) {}
 
-  // Подписка на рассылку
   onSubscribe(): void {
     if (!this.subscribeEmail.trim()) {
       return;

@@ -1,11 +1,9 @@
-
 .home-hero {
   width: 100%;
   min-height: 985px;
   margin-top: -156px;
   padding-top: 156px;
   box-sizing: border-box;
-
   background: url('/images/bg/mountains.jpg') center/cover no-repeat;
 }
 
@@ -14,6 +12,7 @@
   max-width: calc(100% - 40px);
   margin: -30px auto 0;
 }
+
 .text-center {
   width: 1080px;
   height: 150px;
@@ -50,7 +49,7 @@
   flex-direction: column;
   margin: 0;
   position: relative;
-  flex-shrink: 0; 
+  flex-shrink: 0;
   width: 270px;
 }
 
@@ -65,7 +64,7 @@
   color: #ffffff;
   font-weight: 700;
   font-size: 16px;
-  padding:  0 40px 0 16px;
+  padding: 0 40px 0 16px;
   outline: none;
   appearance: none;
   -webkit-appearance: none;
@@ -81,23 +80,35 @@
   appearance: none;
 }
 
-.select-icon {
+.form-group .select-icon {
   position: absolute;
   right: 16px;
   top: 22px;
   width: 15px;
-  height: 8px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 12px;
   pointer-events: none;
 }
 
-.date-icon {
+.form-group .date-icon {
   position: absolute;
   right: 16px;
   top: 17px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 18px;
   pointer-events: none;
 }
 
-.form-group input[type="date"]::-webkit-calendar-picker-indicator {
+.form-group input[type='date']::-webkit-calendar-picker-indicator {
   opacity: 0;
   position: absolute;
   right: 0;
@@ -116,7 +127,6 @@
   color: #fdfdfd;
   font-size: 14px;
   font-weight: 400;
-  font-style: Regular;
   line-height: 150%;
 }
 
@@ -165,7 +175,7 @@
   }
 }
 
-/* Живой инпут на главной странице */
+/* Живой инпут */
 .live-input {
   width: 470px;
   min-height: 60px;
@@ -174,7 +184,6 @@
   gap: 12px;
   padding: 8px 12px;
   box-sizing: border-box;
-
   color: #fdfdfd;
   background: rgba(26, 62, 62, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.7);
@@ -193,7 +202,6 @@
     height: 40px;
     padding: 0 10px;
     box-sizing: border-box;
-
     color: #18121e;
     background: #fdfdfd;
     border: 1px solid #e1e3e4;
@@ -221,6 +229,7 @@
   }
 }
 
+/* Первая секция */
 .first-section {
   width: 1180px;
   max-width: 100%;
@@ -272,17 +281,19 @@
       appearance: none;
       margin-left: 280px;
       margin-top: 301px;
-
       transition:
         background 0.2s ease,
         transform 0.2s ease,
         box-shadow 0.2s ease;
 
-      img {
-        display: block;
+      fa-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         width: 14px;
         height: 15px;
-        transition: transform 0.2s ease;
+        font-size: 14px;
+        color: #1a3e3e;
       }
 
       &:hover {
@@ -352,6 +363,7 @@
   }
 }
 
+/* Вторая секция */
 .second-section {
   width: 100%;
   height: 771px;
@@ -411,10 +423,13 @@
         align-items: center;
 
         .program_image {
-          display: block;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           width: 36px;
           height: 36px;
-          object-fit: contain;
+          font-size: 32px;
+          color: #1a3e3e;
           flex-shrink: 0;
           margin-right: 16px;
         }
@@ -435,7 +450,6 @@
             height: 40px;
             font-weight: 400;
             font-size: 14px;
-            letter-spacing: 0%;
             color: #000000;
             line-height: 20px;
           }
@@ -463,6 +477,7 @@
   }
 }
 
+/* Загрузка */
 .loading-screen {
   position: fixed;
   inset: 0;
@@ -488,6 +503,7 @@
   }
 }
 
+/* Третья секция */
 .third-section {
   display: flex;
   flex-direction: column;
@@ -579,7 +595,7 @@
       .star {
         width: 17.11px;
         height: 16.36px;
-        color: #f2be22 !important ;
+        color: #f2be22 !important;
       }
     }
 
@@ -634,6 +650,7 @@
   }
 }
 
+/* Четвёртая секция */
 .fourth-section {
   display: flex;
   flex-direction: column;
@@ -647,7 +664,7 @@
     margin: 27px 0 80px;
     flex-shrink: 0;
   }
-  
+
   &_text-wrapper {
     width: 580px;
     min-height: 66px;
@@ -732,7 +749,6 @@
           margin: 0;
           flex-grow: 1;
           white-space: pre-line;
-
           display: -webkit-box;
           -webkit-line-clamp: 5;
           line-clamp: 5;
@@ -770,6 +786,7 @@
   }
 }
 
+/* Кнопка других материалов */
 #other-btn {
   width: 220px;
   height: 52px;
@@ -781,6 +798,7 @@
   align-items: center;
 }
 
+/* Пятая секция */
 .fifth-section {
   &_text-wrapper {
     width: 580px;
@@ -839,6 +857,7 @@
   }
 }
 
+/* Pinterest */
 #pinterest-btn {
   display: block;
   width: 178px;
@@ -846,6 +865,7 @@
   margin: 50px auto 198px;
 }
 
+/* Кнопки секций */
 .first-section_right {
   button.sections-button {
     display: inline-flex;
