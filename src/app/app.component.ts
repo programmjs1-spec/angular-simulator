@@ -20,7 +20,7 @@ import { LoaderComponent } from './loader/loader.component';
     RouterOutlet,
     FooterComponent,
     MessageComponent,
-    LoaderComponent
+    LoaderComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
