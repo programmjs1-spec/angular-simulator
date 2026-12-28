@@ -1,4 +1,3 @@
-
 import { Component, OnInit, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import {
@@ -18,11 +17,14 @@ import {
   UserFilter
 } from '../users-filter/users-filter.component';
 
+import { PluralPipe } from '../../pipes/plural.pipe';
+
 @Component({
   selector: 'app-users',
   standalone: true,
   imports: [
     AsyncPipe,
+    PluralPipe,
     UserCardComponent,
     UserCreateComponent,
     UsersFilterComponent

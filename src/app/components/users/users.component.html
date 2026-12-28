@@ -1,37 +1,26 @@
-
 <div class="users-page">
   <h1 class="page-title">Список Пользователей</h1>
 
   <div class="content-container">
+    <app-user-create (createUser)="onCreateUser($event)" />
 
-    <app-user-create
-      (createUser)="onCreateUser($event)"
-    />
-
-    <app-users-filter
-      (filterChange)="onFilterChange($event)"
-    />
+    <app-users-filter (filterChange)="onFilterChange($event)" />
 
     @if (filteredUsers$ | async; as users) {
+      <div class="users-count">
+        {{ users.length }}
+        {{ users.length | plural: 'пользователь' : 'пользователя' : 'пользователей' }}
+      </div>
+
       <div class="users-grid">
-
         @for (user of users; track user.id) {
-          <app-user-card
-            [user]="user"
-            (deleteUser)="onDeleteUser($event)"
-          />
+          <app-user-card [user]="user" (deleteUser)="onDeleteUser($event)" />
         } @empty {
-          <div class="empty-state">
-            Нет пользователей для отображения
-          </div>
+          <div class="empty-state">Нет пользователей для отображения</div>
         }
-
       </div>
     } @else {
-      <div class="empty-state">
-        Загрузка пользователей...
-      </div>
+      <div class="empty-state">Загрузка пользователей...</div>
     }
-
   </div>
 </div>

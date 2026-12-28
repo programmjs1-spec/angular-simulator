@@ -1,13 +1,15 @@
 @font-face {
   font-family: 'Nunito-Sans';
-  src: url("/src/assets/fonts/NunitoSans-Italic-VariableFont_YTLC\,opsz\,wdth\,wght.ttf") format("truetype");
+  src: url('/src/assets/fonts/NunitoSans-Italic-VariableFont_YTLC\,opsz\,wdth\,wght.ttf')
+    format('truetype');
   font-style: italic;
   font-weight: 100 900;
 }
 
 @font-face {
   font-family: 'Nunito-Sans';
-  src: url("/src/assets/fonts/NunitoSans-VariableFont_YTLC\,opsz\,wdth\,wght.ttf") format("truetype");
+  src: url('/src/assets/fonts/NunitoSans-VariableFont_YTLC\,opsz\,wdth\,wght.ttf')
+    format('truetype');
   font-style: normal;
   font-weight: 100 900;
 }
@@ -18,7 +20,7 @@ body {
   padding: 0;
   width: 100%;
   min-height: 100%;
-  font-family: "Nunito-Sans", sans-serif;
+  font-family: 'Nunito-Sans', sans-serif;
 }
 
 app-root {
@@ -67,5 +69,23 @@ app-root {
     opacity: 0.7;
     transform: none;
     box-shadow: none;
+  }
+}
+
+.gradient-border-active {
+  border: var(--gradient-thickness, 2px) solid transparent !important;
+
+  border-image: linear-gradient(90deg, var(--gradient-colors)) 1 !important;
+
+  animation: gradient-border-animation 3s linear infinite;
+}
+
+@keyframes gradient-border-animation {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+
+  100% {
+    filter: hue-rotate(360deg);
   }
 }

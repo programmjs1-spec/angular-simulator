@@ -1,4 +1,3 @@
-
 import { Component, inject, Output, EventEmitter } from '@angular/core';
 import {
   FormBuilder,
@@ -7,11 +6,20 @@ import {
 } from '@angular/forms';
 
 import { User } from '../../models/user.model';
+import { BoldOnHoverDirective } from '../../directives/bold-on-hover.directive';
+import {
+  GradientBorderDirective,
+  GradientConfiguration
+} from '../../directives/gradient-border.directive';
 
 @Component({
   selector: 'app-user-create',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    BoldOnHoverDirective,
+    GradientBorderDirective
+  ],
   templateUrl: './user-create.component.html',
   styleUrl: './user-create.component.scss'
 })
@@ -128,4 +136,16 @@ export class UserCreateComponent {
 
     this.userForm.reset();
   }
+
+  gradientConfig: GradientConfiguration = {
+  delay: 1000,
+  colors: [
+    '#00dfd8',
+    '#0070f3',
+    '#7928ca',
+    '#00dfd8'
+  ],
+  thickness: '2px'
+};
+
 }
