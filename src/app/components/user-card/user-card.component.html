@@ -1,8 +1,10 @@
-<div class="user-card">
-
+<div class="user-card" [appGradientBorder]="gradientConfig">
   <div class="card-header">
-    <h2 class="user-name">{{ user.name || 'Неизвестно' }}</h2>
-    <span class="user-username">@{{ user.username || 'Неизвестно' }}</span>
+    <h2 class="user-name">
+      {{ user.name || 'Неизвестно' | uppercase }}
+    </h2>
+
+    <span class="user-username"> @{{ user.username || 'Неизвестно' }} </span>
   </div>
 
   <div class="card-section">
@@ -15,7 +17,9 @@
 
     <div class="info-row">
       <span class="label">Телефон:</span>
-      <span class="value">{{ user.phone || 'Неизвестно' }}</span>
+      <span class="value">
+        {{ (user.phone | phoneFormat: 'international') || 'Неизвестно' }}
+      </span>
     </div>
 
     <div class="info-row">
@@ -77,12 +81,7 @@
     </div>
   </div>
 
-  <button
-    type="button"
-    [id]="'delete-user-' + user.id"
-    (click)="onDelete()"
-  >
+  <button type="button" appBoldOnHover [id]="'delete-user-' + user.id" (click)="onDelete()">
     Удалить пользователя
   </button>
-
 </div>

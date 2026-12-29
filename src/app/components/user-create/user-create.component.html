@@ -1,9 +1,7 @@
-
 <div class="create-user-form">
   <h2>Добавить пользователя</h2>
 
   <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
-
     <h3>Основная информация</h3>
 
     <div class="form-group">
@@ -13,7 +11,8 @@
         type="text"
         formControlName="name"
         placeholder="Введите имя"
-      >
+        [appGradientBorder]="gradientConfig"
+      />
 
       @if (userForm.controls.name.touched && userForm.controls.name.errors) {
         @if (userForm.controls.name.errors['required']) {
@@ -35,7 +34,8 @@
         type="text"
         formControlName="username"
         placeholder="Введите username"
-      >
+        [appGradientBorder]="gradientConfig"
+      />
 
       @if (userForm.controls.username.touched && userForm.controls.username.errors) {
         @if (userForm.controls.username.errors['required']) {
@@ -57,7 +57,8 @@
         type="email"
         formControlName="email"
         placeholder="example@mail.com"
-      >
+        [appGradientBorder]="gradientConfig"
+      />
 
       @if (userForm.controls.email.touched && userForm.controls.email.errors) {
         @if (userForm.controls.email.errors['required']) {
@@ -79,7 +80,8 @@
         type="text"
         formControlName="phone"
         placeholder="Введите телефон"
-      >
+        [appGradientBorder]="gradientConfig"
+      />
 
       @if (userForm.controls.phone.touched && userForm.controls.phone.errors) {
         @if (userForm.controls.phone.errors['required']) {
@@ -101,7 +103,8 @@
         type="text"
         formControlName="website"
         placeholder="Введите сайт"
-      >
+        [appGradientBorder]="gradientConfig"
+      />
 
       @if (userForm.controls.website.touched && userForm.controls.website.errors?.['maxlength']) {
         <small>Максимальная длина — 100 символов</small>
@@ -116,7 +119,8 @@
         id="user-street"
         type="text"
         formControlName="street"
-      >
+        [appGradientBorder]="gradientConfig"
+      />
 
       @if (userForm.controls.street.touched && userForm.controls.street.errors) {
         @if (userForm.controls.street.errors['required']) {
@@ -134,7 +138,8 @@
         id="user-suite"
         type="text"
         formControlName="suite"
-      >
+        [appGradientBorder]="gradientConfig"
+      />
 
       @if (userForm.controls.suite.touched && userForm.controls.suite.errors?.['maxlength']) {
         <small>Максимальная длина — 50 символов</small>
@@ -147,7 +152,8 @@
         id="user-city"
         type="text"
         formControlName="city"
-      >
+        [appGradientBorder]="gradientConfig"
+      />
 
       @if (userForm.controls.city.touched && userForm.controls.city.errors) {
         @if (userForm.controls.city.errors['required']) {
@@ -165,7 +171,8 @@
         id="user-zipcode"
         type="text"
         formControlName="zipcode"
-      >
+        [appGradientBorder]="gradientConfig"
+      />
 
       @if (userForm.controls.zipcode.touched && userForm.controls.zipcode.errors) {
         @if (userForm.controls.zipcode.errors['required']) {
@@ -184,11 +191,7 @@
 
     <div class="form-group">
       <label for="user-lat">Широта (Latitude) *</label>
-      <input
-        id="user-lat"
-        type="text"
-        formControlName="lat"
-      >
+      <input id="user-lat" type="text" formControlName="lat" [appGradientBorder]="gradientConfig" />
 
       @if (userForm.controls.lat.touched && userForm.controls.lat.errors?.['required']) {
         <small>Широта обязательна</small>
@@ -197,11 +200,7 @@
 
     <div class="form-group">
       <label for="user-lng">Долгота (Longitude) *</label>
-      <input
-        id="user-lng"
-        type="text"
-        formControlName="lng"
-      >
+      <input id="user-lng" type="text" formControlName="lng" [appGradientBorder]="gradientConfig" />
 
       @if (userForm.controls.lng.touched && userForm.controls.lng.errors?.['required']) {
         <small>Долгота обязательна</small>
@@ -216,7 +215,8 @@
         id="user-company-name"
         type="text"
         formControlName="companyName"
-      >
+        [appGradientBorder]="gradientConfig"
+      />
 
       @if (userForm.controls.companyName.touched && userForm.controls.companyName.errors) {
         @if (userForm.controls.companyName.errors['required']) {
@@ -234,32 +234,25 @@
         id="user-catch-phrase"
         type="text"
         formControlName="catchPhrase"
-      >
+        [appGradientBorder]="gradientConfig"
+      />
 
-      @if (userForm.controls.catchPhrase.touched && userForm.controls.catchPhrase.errors?.['maxlength']) {
+      @if (
+        userForm.controls.catchPhrase.touched && userForm.controls.catchPhrase.errors?.['maxlength']
+      ) {
         <small>Максимальная длина — 200 символов</small>
       }
     </div>
 
     <div class="form-group">
       <label for="user-bs">Специализация</label>
-      <input
-        id="user-bs"
-        type="text"
-        formControlName="bs"
-      >
+      <input id="user-bs" type="text" formControlName="bs" [appGradientBorder]="gradientConfig" />
 
       @if (userForm.controls.bs.touched && userForm.controls.bs.errors?.['maxlength']) {
         <small>Максимальная длина — 100 символов</small>
       }
     </div>
 
-    <button
-      id="create-user-button"
-      type="submit"
-    >
-      Добавить пользователя
-    </button>
-
+    <button id="create-user-button" type="submit" appBoldOnHover>Добавить пользователя</button>
   </form>
 </div>
