@@ -1,8 +1,10 @@
+
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
     path: '',
+    pathMatch: 'full',
     loadComponent: () =>
       import('./pages/home-page/home-page.component')
         .then(m => m.HomePageComponent)
@@ -12,6 +14,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/users-page/users-page.component')
         .then(m => m.UsersPageComponent)
+  },
+  {
+    path: 'posts',
+    loadChildren: () =>
+      import('./features/posts/posts.routes')
+        .then(m => m.postsRoutes)
   },
   {
     path: '404',
