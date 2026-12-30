@@ -55,9 +55,11 @@ export class UserService {
       }),
 
       catchError((error) => {
-        this.messageService.showError(
-          'Ошибка при загрузке пользователей'
-        );
+        if (!(error.status >= 500 && error.status <= 599)) {
+          this.messageService.showError(
+            'Ошибка при загрузке пользователей'
+          );
+        }
 
         console.error('Ошибка загрузки пользователей:', error);
 
