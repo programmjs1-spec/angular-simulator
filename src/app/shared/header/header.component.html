@@ -46,6 +46,14 @@
             ariaLabel="Выбор темы"
           />
         </div>
+
+        @if (currentUser$ | async; as user) {
+          <div class="auth-controls">
+            <span class="user-name"> {{ user.firstName }} {{ user.lastName }} </span>
+
+            <button type="button" class="logout-button" (click)="logout()">Выйти</button>
+          </div>
+        }
       </div>
     </div>
 
