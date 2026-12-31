@@ -1,0 +1,41 @@
+.post-detail-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.detail-header {
+  margin-bottom: 25px;
+}
+
+.detail-header h2 {
+  margin-top: 25px;
+}
+
+.post-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-label {
+  font-weight: 700;
+  color: var(--p-primary-color);
+}
+
+.info-item p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

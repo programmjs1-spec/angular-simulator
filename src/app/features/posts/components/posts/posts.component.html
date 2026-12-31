@@ -1,0 +1,64 @@
+<div class="posts-container">
+  <div class="posts-header">
+    <h2>Список постов</h2>
+
+    <p-button label="Создать пост" icon="pi pi-plus" (onClick)="createPost()" />
+  </div>
+
+  <p-contextmenu #cm [model]="menuItems" />
+
+  <p-table
+    [value]="loading ? skeletonRows : posts"
+    [lazy]="true"
+    [paginator]="true"
+    [rows]="rows"
+    [first]="first"
+    [totalRecords]="totalRecords"
+    [rowsPerPageOptions]="[10, 20, 50]"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Показано {first}–{last} из {totalRecords}"
+    (onLazyLoad)="loadPosts($event)"
+    [tableStyle]="{ 'min-width': '50rem' }"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Название</th>
+        <th>Теги</th>
+        <th>Просмотры</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-post>
+      @if (loading) {
+        <tr>
+          <td><p-skeleton height="1.5rem" /></td>
+          <td><p-skeleton height="1.5rem" /></td>
+          <td><p-skeleton height="1.5rem" /></td>
+        </tr>
+      } @else {
+        <tr
+          (dblclick)="onRowDoubleClick(post)"
+          (contextmenu)="showContextMenu($event, post, cm)"
+          class="post-row"
+        >
+          <td>{{ post.title }}</td>
+
+          <td>
+            @for (tag of post.tags; track tag) {
+              <span class="post-tag">{{ tag }}</span>
+            }
+          </td>
+
+          <td>{{ post.views }}</td>
+        </tr>
+      }
+    </ng-template>
+  </p-table>
+
+  <app-post-edit-dialog
+    [visible]="editDialogVisible"
+    (visibleChange)="editDialogVisible = $event"
+    [post]="selectedPost"
+    (saved)="onPostSaved()"
+  />
+</div>

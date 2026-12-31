@@ -1,0 +1,61 @@
+<div class="post-detail-container">
+  <div class="detail-header">
+    <p-button
+      label="Назад к постам"
+      icon="pi pi-arrow-left"
+      severity="secondary"
+      (onClick)="goBack()"
+    />
+
+    <h2>Детальная информация о посте</h2>
+  </div>
+
+  <p-card>
+    <div class="post-info">
+      <div class="info-item">
+        <span class="info-label">ID:</span>
+        <span>{{ post.id }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Заголовок:</span>
+        <span>{{ post.title }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Содержание:</span>
+        <p>{{ post.body }}</p>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Теги:</span>
+
+        <div class="tags-list">
+          @for (tag of post.tags; track tag) {
+            <p-tag [value]="tag" />
+          }
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Просмотры:</span>
+        <span>{{ post.views }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Лайки:</span>
+        <span>{{ post.reactions.likes }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Дизлайки:</span>
+        <span>{{ post.reactions.dislikes }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">ID пользователя:</span>
+        <span>{{ post.userId }}</span>
+      </div>
+    </div>
+  </p-card>
+</div>

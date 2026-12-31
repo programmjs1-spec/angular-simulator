@@ -1,0 +1,85 @@
+<div class="post-create-container">
+  <div class="create-header">
+    <h2>Создание нового поста</h2>
+
+    <p-button label="Назад" icon="pi pi-arrow-left" severity="secondary" (onClick)="goBack()" />
+  </div>
+
+  <form [formGroup]="postForm" (ngSubmit)="submitPost()">
+    <div class="form-group">
+      <label for="title">Заголовок</label>
+
+      <input id="title" type="text" formControlName="title" placeholder="Введите заголовок" />
+
+      @if (postForm.controls.title.touched && postForm.controls.title.invalid) {
+        <small>Введите заголовок</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="body">Содержание</label>
+
+      <textarea
+        id="body"
+        formControlName="body"
+        rows="6"
+        placeholder="Введите содержание поста"
+      ></textarea>
+
+      @if (postForm.controls.body.touched && postForm.controls.body.invalid) {
+        <small>Введите содержание</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="tags">Теги</label>
+
+      <input
+        id="tags"
+        type="text"
+        formControlName="tags"
+        placeholder="Например: technology, programming"
+      />
+
+      <span class="field-hint"> Разделяйте теги запятыми. </span>
+
+      @if (postForm.controls.tags.touched && postForm.controls.tags.invalid) {
+        <small>Введите хотя бы один тег</small>
+      }
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="likes">Лайки</label>
+
+        <p-inputnumber inputId="likes" formControlName="likes" [min]="0" />
+      </div>
+
+      <div class="form-group">
+        <label for="dislikes">Дизлайки</label>
+
+        <p-inputnumber inputId="dislikes" formControlName="dislikes" [min]="0" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="views">Просмотры</label>
+
+        <p-inputnumber inputId="views" formControlName="views" [min]="0" />
+      </div>
+
+      <div class="form-group">
+        <label for="userId">ID пользователя</label>
+
+        <p-inputnumber inputId="userId" formControlName="userId" [min]="1" />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <p-button type="submit" label="Создать пост" icon="pi pi-check" />
+
+      <p-button type="button" label="Отмена" severity="secondary" (onClick)="goBack()" />
+    </div>
+  </form>
+</div>

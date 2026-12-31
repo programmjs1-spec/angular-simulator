@@ -1,0 +1,54 @@
+<p-dialog
+  header="Редактирование поста"
+  [visible]="visible"
+  (visibleChange)="visibleChange.emit($event)"
+  [modal]="true"
+  [style]="{ width: '550px' }"
+  [draggable]="false"
+  [resizable]="false"
+>
+  <form [formGroup]="editForm" (ngSubmit)="saveChanges()">
+    <div class="form-group">
+      <label for="edit-title">Название</label>
+
+      <input id="edit-title" type="text" formControlName="title" placeholder="Название поста" />
+
+      @if (editForm.controls.title.touched && editForm.controls.title.invalid) {
+        <small>Введите название</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="edit-tags">Теги</label>
+
+      <input
+        id="edit-tags"
+        type="text"
+        formControlName="tags"
+        placeholder="technology, programming"
+      />
+
+      <span class="hint">Разделяйте теги запятыми.</span>
+
+      @if (editForm.controls.tags.touched && editForm.controls.tags.invalid) {
+        <small>Введите хотя бы один тег</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="edit-views">Просмотры</label>
+
+      <input id="edit-views" type="number" min="0" formControlName="views" />
+
+      @if (editForm.controls.views.touched && editForm.controls.views.invalid) {
+        <small>Количество просмотров не может быть отрицательным</small>
+      }
+    </div>
+
+    <div class="form-actions">
+      <p-button type="submit" label="Сохранить" icon="pi pi-check" />
+
+      <p-button type="button" label="Отмена" severity="secondary" (onClick)="closeDialog()" />
+    </div>
+  </form>
+</p-dialog>
