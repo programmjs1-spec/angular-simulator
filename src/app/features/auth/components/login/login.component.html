@@ -1,0 +1,40 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>Авторизация</h2>
+    <p class="login-description">Войдите в систему, чтобы продолжить</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="submitLogin()">
+      <div class="form-group">
+        <label for="username">Логин</label>
+        <input id="username" type="text" formControlName="username" placeholder="Введите логин" />
+
+        @if (loginForm.controls.username.touched && loginForm.controls.username.invalid) {
+          <small>Введите логин</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Пароль</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Введите пароль"
+        />
+
+        @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+          <small>Введите пароль</small>
+        }
+      </div>
+
+      <p-button
+        type="submit"
+        label="Войти"
+        icon="pi pi-sign-in"
+        [loading]="loading"
+        [disabled]="loading"
+        styleClass="login-button"
+      />
+    </form>
+  </div>
+</div>

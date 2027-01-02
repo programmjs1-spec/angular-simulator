@@ -1,7 +1,7 @@
 
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { DatePipe, AsyncPipe } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -11,6 +11,7 @@ import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { SelectButtonModule } from 'primeng/selectbutton';
 
 import { ThemeService, ThemePreset } from '../../services/theme.service';
+import { AuthService } from '../../features/auth/services/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -30,6 +31,11 @@ import { ThemeService, ThemePreset } from '../../services/theme.service';
 })
 export class HeaderComponent implements OnInit, OnDestroy {
 
+  private authService = inject(AuthService);
+  private router = inject(Router);
+
+  currentUser$ = this.authService.currentUser$;
+
   companyName = 'РУМТИБЕТ';
 
   activeHeaderFeature: 'timer' | 'counter' = 'timer';
@@ -39,7 +45,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
   faMoon = faMoon;
   faSun = faSun;
 
-  // Варианты оформления
   themeOptions = [
     { label: 'Nora', value: 'Nora' },
     { label: 'Aura', value: 'Aura' },
@@ -94,5 +99,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   onPresetChange(preset: ThemePreset): void {
     this.themeService.setPreset(preset);
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.router.navigate(['/login']);
   }
 }

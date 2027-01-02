@@ -260,3 +260,29 @@
     justify-content: center;
   }
 }
+
+.auth-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.logout-button {
+  padding: 9px 16px;
+  border: 1px solid var(--p-button-danger-border-color);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--p-button-danger-color);
+  cursor: pointer;
+  font: inherit;
+}
+
+.logout-button:hover {
+  background: var(--p-button-danger-background);
+  color: var(--p-button-danger-color);
+}
